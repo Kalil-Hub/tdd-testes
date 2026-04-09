@@ -1,0 +1,19 @@
+{
+  "name": "tdd-testes",
+  "version": "1.0.0",
+  "description": "Atividade de TDD - Gerenciador de Tarefas",
+  "type": "module",
+  "main": "src/taskManager.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kalil-Hub/tdd-testes.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vitest": "^1.0.0"
+  }
+}
