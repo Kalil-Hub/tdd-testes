@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toggleTask, removeTask } from '../src/taskManager';
+import { toggleTask, removeTask, filterTasks } from '../src/taskManager';
 
 describe('Exercício A: toggleTask', () => {
   it('deve alternar completed de false para true', () => {
@@ -11,7 +11,7 @@ describe('Exercício A: toggleTask', () => {
   it('deve retornar um novo objeto (imutabilidade)', () => {
     const task = { id: 1, title: 'Aula', completed: false };
     const result = toggleTask(task);
-    expect(result).not.toBe(task); // Verifica se não é o mesmo endereço de memória
+    expect(result).not.toBe(task); 
   });
 });
 
@@ -29,8 +29,8 @@ describe('Exercício 1: removeTask', () => {
   
     it('deve retornar um novo array (imutabilidade)', () => {
       const result = removeTask(mockTasks, 1);
-      expect(result).not.toBe(mockTasks); // Garante que não alterou o original
-    });
+      expect(result).not.toBe(mockTasks); 
+        });
   
     it('deve retornar a lista completa se o ID não existir', () => {
       const result = removeTask(mockTasks, 99);
@@ -39,5 +39,40 @@ describe('Exercício 1: removeTask', () => {
   
     it('deve retornar array vazio se a lista de entrada for vazia', () => {
       expect(removeTask([], 1)).toEqual([]);
+    });
+  });
+
+  describe('Exercício 2: filterTasks', () => {
+    const mockTasks = [
+      { id: 1, title: 'Fazer café', completed: true },
+      { id: 2, title: 'Estudar TDD', completed: false },
+      { id: 3, title: 'Lavar louça', completed: false }
+    ];
+  
+    it('deve retornar todas as tarefas quando o filtro for "all"', () => {
+      const result = filterTasks(mockTasks, 'all');
+      expect(result).toHaveLength(3);
+    });
+  
+    it('deve retornar apenas as concluídas quando o filtro for "completed"', () => {
+      const result = filterTasks(mockTasks, 'completed');
+      expect(result).toHaveLength(1);
+      expect(result[0].completed).toBe(true);
+    });
+  
+    it('deve retornar apenas as pendentes quando o filtro for "pending"', () => {
+      const result = filterTasks(mockTasks, 'pending');
+      expect(result).toHaveLength(2);
+      expect(result.every(t => t.completed === false)).toBe(true);
+    });
+  
+    it('deve retornar todas se o filtro for desconhecido', () => {
+      const result = filterTasks(mockTasks, 'qualquer-coisa');
+      expect(result).toHaveLength(3);
+    });
+  
+    it('deve retornar um novo array (imutabilidade)', () => {
+      const result = filterTasks(mockTasks, 'all');
+      expect(result).not.toBe(mockTasks);
     });
   });
