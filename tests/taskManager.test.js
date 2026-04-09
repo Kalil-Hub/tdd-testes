@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { toggleTask, removeTask, filterTasks } from '../src/taskManager';
+import { 
+    toggleTask, 
+    removeTask, 
+    filterTasks, 
+    countTasks, 
+    countCompleted, 
+    countPending 
+  } from '../src/taskManager';
 
 describe('Exercício A: toggleTask', () => {
   it('deve alternar completed de false para true', () => {
@@ -74,5 +81,28 @@ describe('Exercício 1: removeTask', () => {
     it('deve retornar um novo array (imutabilidade)', () => {
       const result = filterTasks(mockTasks, 'all');
       expect(result).not.toBe(mockTasks);
+    });
+  });
+
+  describe('Exercício 3: Funções de Contagem', () => {
+    const mockTasks = [
+      { id: 1, title: 'A', completed: true },
+      { id: 2, title: 'B', completed: false },
+      { id: 3, title: 'C', completed: false }
+    ];
+  
+    it('countTasks deve retornar o total de tarefas', () => {
+      expect(countTasks(mockTasks)).toBe(3);
+      expect(countTasks([])).toBe(0);
+    });
+  
+    it('countCompleted deve contar apenas as concluídas', () => {
+      expect(countCompleted(mockTasks)).toBe(1);
+      expect(countCompleted([])).toBe(0);
+    });
+  
+    it('countPending deve contar apenas as pendentes', () => {
+      expect(countPending(mockTasks)).toBe(2);
+      expect(countPending([])).toBe(0);
     });
   });
