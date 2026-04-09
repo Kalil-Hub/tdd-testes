@@ -156,12 +156,7 @@ describe('Exercício 1: removeTask', () => {
     });
   
     it('addTask deve lançar erro se a tarefa for duplicada', () => {
-      // Para testar erros no Vitest, usamos uma função anônima dentro do expect
-      expect(() => {
-        const title = 'Estudar';
-        if (isDuplicate(tasks, title)) {
-          throw new Error('Tarefa duplicada');
-        }
-      }).toThrow('Tarefa duplicada');
+        const tasks = [{ id: 1, title: 'Estudar', completed: false }];
+            expect(() => addTask(tasks, 'Estudar')).toThrow('Tarefa duplicada');
+      });
     });
-  });

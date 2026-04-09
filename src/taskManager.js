@@ -46,3 +46,16 @@ export function filterTasks(tasks, status) {
   export function filterByPriority(tasks, priority) {
     return tasks.filter(t => t.priority === priority);
   }
+
+  export function isDuplicate(tasks, title) {
+    const normalizedTitle = title.trim().toLowerCase();
+    
+    return tasks.some(task => task.title.trim().toLowerCase() === normalizedTitle);
+  }
+
+  export function addTask(tasks, title) {
+    if (isDuplicate(tasks, title)) {
+      throw new Error('Tarefa duplicada');
+    }
+    return [...tasks, { id: Date.now(), title, completed: false }];
+  }
