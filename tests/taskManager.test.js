@@ -11,7 +11,8 @@ import {
     filterByPriority,
     isDuplicate,
     addTask,
-    sortTasks
+    sortTasks,
+    searchTasks
   } from '../src/taskManager';
 
 describe('Exercício A: toggleTask', () => {
@@ -181,5 +182,34 @@ describe('Exercício 1: removeTask', () => {
           const tasks = [{ title: 'X', completed: true }];
           const result = sortTasks(tasks);
           expect(result).not.toBe(tasks); 
+        });
+      });
+
+      describe('Exercício 7: Busca por texto', () => {
+        const mockTasks = [
+          { id: 1, title: 'Estudar JavaScript', completed: false },
+          { id: 2, title: 'Lavar a louça', completed: true },
+          { id: 3, title: 'Testar o código', completed: false }
+        ];
+      
+        it('deve encontrar tarefas que contenham o texto da busca', () => {
+          const result = searchTasks(mockTasks, 'est');
+          // Deve encontrar "Estudar JavaScript" e "Testar o código"
+          expect(result).toHaveLength(2);
+        });
+      
+        it('deve ignorar maiúsculas e minúsculas (case-insensitive)', () => {
+          const result = searchTasks(mockTasks, 'EST');
+          expect(result).toHaveLength(2);
+        });
+      
+        it('deve retornar um array vazio se não encontrar correspondências', () => {
+          const result = searchTasks(mockTasks, 'futebol');
+          expect(result).toEqual([]);
+        });
+      
+        it('deve retornar todas as tarefas se a busca for uma string vazia', () => {
+          const result = searchTasks(mockTasks, '');
+          expect(result).toHaveLength(3);
         });
       });
