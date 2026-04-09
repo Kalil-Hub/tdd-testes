@@ -22,11 +22,27 @@ export function filterTasks(tasks, status) {
   }
   
   export function countCompleted(tasks) {
-    // Filtramos as concluídas e contamos o tamanho do array resultante
     return tasks.filter(t => t.completed).length;
   }
   
   export function countPending(tasks) {
-    // Filtramos as NÃO concluídas e contamos
     return tasks.filter(t => !t.completed).length;
+  }
+
+  export function createTask(title, priority = 'medium') {
+    return {
+      id: Date.now(),
+      title,
+      completed: false,
+      priority
+    };
+  }
+
+  export function validatePriority(priority) {
+    const validPriorities = ['low', 'medium', 'high'];
+    return validPriorities.includes(priority);
+  }
+  
+  export function filterByPriority(tasks, priority) {
+    return tasks.filter(t => t.priority === priority);
   }
