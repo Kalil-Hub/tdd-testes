@@ -16,3 +16,17 @@ export function filterTasks(tasks, status) {
         return [...tasks]; 
     }
   }
+
+  export function countTasks(tasks) {
+    return tasks.length;
+  }
+  
+  export function countCompleted(tasks) {
+    // Filtramos as concluídas e contamos o tamanho do array resultante
+    return tasks.filter(t => t.completed).length;
+  }
+  
+  export function countPending(tasks) {
+    // Filtramos as NÃO concluídas e contamos
+    return tasks.filter(t => !t.completed).length;
+  }
