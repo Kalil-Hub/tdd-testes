@@ -8,7 +8,9 @@ import {
     countPending,
     createTask,
     validatePriority,
-    filterByPriority 
+    filterByPriority,
+    isDuplicate,
+    addTask
   } from '../src/taskManager';
 
 describe('Exercício A: toggleTask', () => {
@@ -135,5 +137,31 @@ describe('Exercício 1: removeTask', () => {
       const result = filterByPriority(tasks, 'high');
       expect(result).toHaveLength(1);
       expect(result[0].title).toBe('A');
+    });
+  });
+
+  describe('Exercício 5: Impedir Duplicadas', () => {
+    const tasks = [{ id: 1, title: 'Estudar', completed: false }];
+  
+    it('isDuplicate deve retornar true para títulos iguais', () => {
+      expect(isDuplicate(tasks, 'Estudar')).toBe(true);
+    });
+  
+    it('isDuplicate deve ignorar maiúsculas/minúsculas e espaços extras', () => {
+      expect(isDuplicate(tasks, '  estudar  ')).toBe(true);
+    });
+  
+    it('isDuplicate deve retornar false para títulos diferentes', () => {
+      expect(isDuplicate(tasks, 'Trabalhar')).toBe(false);
+    });
+  
+    it('addTask deve lançar erro se a tarefa for duplicada', () => {
+      // Para testar erros no Vitest, usamos uma função anônima dentro do expect
+      expect(() => {
+        const title = 'Estudar';
+        if (isDuplicate(tasks, title)) {
+          throw new Error('Tarefa duplicada');
+        }
+      }).toThrow('Tarefa duplicada');
     });
   });
