@@ -10,7 +10,8 @@ import {
     validatePriority,
     filterByPriority,
     isDuplicate,
-    addTask
+    addTask,
+    sortTasks
   } from '../src/taskManager';
 
 describe('Exercício A: toggleTask', () => {
@@ -160,3 +161,25 @@ describe('Exercício 1: removeTask', () => {
             expect(() => addTask(tasks, 'Estudar')).toThrow('Tarefa duplicada');
       });
     });
+
+    describe('Exercício 6: Ordenação', () => {
+        it('deve colocar tarefas pendentes ANTES das concluídas', () => {
+          const tasks = [
+            { id: 1, title: 'Tarefa A', completed: true },
+            { id: 2, title: 'Tarefa B', completed: false },
+            { id: 3, title: 'Tarefa C', completed: false }
+          ];
+          
+          const result = sortTasks(tasks);
+          
+          expect(result[0].completed).toBe(false);
+          expect(result[1].completed).toBe(false);
+          expect(result[2].completed).toBe(true);
+        });
+      
+        it('deve manter a imutabilidade (retornar um novo array)', () => {
+          const tasks = [{ title: 'X', completed: true }];
+          const result = sortTasks(tasks);
+          expect(result).not.toBe(tasks); 
+        });
+      });
