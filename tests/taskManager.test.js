@@ -5,7 +5,10 @@ import {
     filterTasks, 
     countTasks, 
     countCompleted, 
-    countPending 
+    countPending,
+    createTask,
+    validatePriority,
+    filterByPriority 
   } from '../src/taskManager';
 
 describe('Exercício A: toggleTask', () => {
@@ -104,5 +107,33 @@ describe('Exercício 1: removeTask', () => {
     it('countPending deve contar apenas as pendentes', () => {
       expect(countPending(mockTasks)).toBe(2);
       expect(countPending([])).toBe(0);
+    });
+  });
+
+  describe('Exercício 4: Prioridades', () => {
+    it('createTask deve incluir prioridade (padrão medium)', () => {
+      const task = createTask('Lavar carro');
+      expect(task.priority).toBe('medium');
+    });
+  
+    it('createTask deve aceitar uma prioridade específica', () => {
+      const task = createTask('Estudar', 'high');
+      expect(task.priority).toBe('high');
+    });
+  
+    it('validatePriority deve validar corretamente os valores', () => {
+      expect(validatePriority('low')).toBe(true);
+      expect(validatePriority('high')).toBe(true);
+      expect(validatePriority('urgente')).toBe(false);
+    });
+  
+    it('filterByPriority deve filtrar tarefas pela prioridade', () => {
+      const tasks = [
+        { title: 'A', priority: 'high' },
+        { title: 'B', priority: 'low' }
+      ];
+      const result = filterByPriority(tasks, 'high');
+      expect(result).toHaveLength(1);
+      expect(result[0].title).toBe('A');
     });
   });
