@@ -38,6 +38,16 @@ export function filterTasks(tasks, status) {
     };
   }
 
+  export function searchTasks(tasks, query) {
+    if (!query) return [...tasks];
+  
+    const lowerQuery = query.toLowerCase();
+  
+    return tasks.filter(task => 
+      task.title.toLowerCase().includes(lowerQuery)
+    );
+  }
+
   export function validatePriority(priority) {
     const validPriorities = ['low', 'medium', 'high'];
     return validPriorities.includes(priority);
