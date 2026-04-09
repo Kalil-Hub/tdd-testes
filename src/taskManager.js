@@ -59,3 +59,10 @@ export function filterTasks(tasks, status) {
     }
     return [...tasks, { id: Date.now(), title, completed: false }];
   }
+
+  export function sortTasks(tasks) {
+    return [...tasks].sort((a, b) => {
+      if (a.completed === b.completed) return 0;
+      return a.completed ? 1 : -1;
+    });
+  }
